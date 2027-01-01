@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+        @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --primary: #FF5200;
+        --destructive: #ef4444;
+        --ring: #FF5200;
+        --foreground: #111827;
+        --secondary-foreground: #111827;
+        --font-sans: Inter, sans-serif;
+        --radius: 1rem;
+        --muted: #f8f9fa;
+        --muted-foreground: #6b7280;
+        --input: #e5e7eb;
+        --background: #ffffff;
+        --card: #ffffff;
+        --primary-foreground: #ffffff;
+        --secondary: #f8f9fa;
+        --card-foreground: #111827;
+        --accent: #f3f4f6;
+        --border: #e5e7eb;
+        --tertiary: #22c55e;
+        --font-heading: Montserrat, sans-serif; }
+    </style>
+</head>
+
+<body>
+    <div class="min-h-screen w-full bg-secondary/30 flex flex-col relative font-sans text-foreground">
+        <!-- Sticky Header -->
+        <header class="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <a href="home.html" class="flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
+                        <iconify-icon icon="lucide:utensils" class="text-xl"></iconify-icon>
+                    </div>
+                    <span class="font-heading font-bold text-2xl tracking-tight text-primary">Mess<span
+                            class="text-foreground">Service</span></span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 font-medium">
+                    <a href="home.html" class="text-muted-foreground hover:text-primary transition-colors">Home</a>
+                    <a href="about.html" class="text-muted-foreground hover:text-primary transition-colors">About</a>
+                    <a href="service.html" class="text-muted-foreground hover:text-primary transition-colors">Services</a>
+                    <a href="menu.html" class="text-primary hover:text-primary transition-colors">Menu & Plans</a>
+                    <a href="contact_us.html" class="text-muted-foreground hover:text-primary transition-colors">Contact</a>
+                </nav>
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+917070509188"
+                        class="flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                        <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                        +91 7070509188
+                    </a>
+                    <a href="menu.html"
+                        class="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-semibold shadow-md hover:shadow-lg hover:bg-primary/90 transition-all">
+                        Order Now
+                    </a>
+                </div>
+                <button class="md:hidden text-foreground p-2">
+                    <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+                </button>
+            </div>
+        </header>
+
+        <main
+            class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex flex-col lg:flex-row gap-8">
+
+            <!-- Left Column: Menu Items -->
+            <div class="flex-1">
+                <div class="mb-8">
+                    <h1 class="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">Our <span
+                            class="text-primary">Menu</span></h1>
+                    <p class="text-muted-foreground">Select a meal and customize it with your favorite add-ons.</p>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex overflow-x-auto pb-4 mb-8 gap-3 no-scrollbar border-b border-border">
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold shadow-md whitespace-nowrap">
+                        Lunch Combos
+                    </button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-card border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Breakfast
+                    </button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-card border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Dinner
+                    </button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-card border border-border text-foreground font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                        Weekly Plans
+                    </button>
+                </div>
+
+                <!-- Food List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Meal Card 1 (Active) -->
+                    <div
+                        class="bg-card rounded-3xl p-4 shadow-md border-2 border-primary relative overflow-hidden group">
+                        <div class="absolute top-4 right-4 bg-green-100 text-green-700 p-1.5 rounded-full z-10">
+                            <iconify-icon icon="lucide:leaf" class="text-sm"></iconify-icon>
+                        </div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4 relative">
+                            <img src="https://uxmagic.blob.core.windows.net/public/agent-images/lunch_combo-1777552229148-n6zavwu6jco.png"
+                                alt="Premium Lunch Combo"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute bottom-2 left-2 bg-background/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold">
+                                Best Seller</div>
+                        </div>
+                        <div class="px-2">
+                            <h3 class="font-bold text-lg mb-1">Premium Lunch Combo</h3>
+                            <p class="text-sm text-muted-foreground line-clamp-2 mb-4">Includes 4 Roti, Paneer Butter
+                                Masala, Dal Tadka, Jeera Rice, and Salad.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="font-heading font-bold text-xl">₹120</div>
+                                <button
+                                    class="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm">
+                                    Customize
+                                    <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meal Card 2 -->
+                    <div
+                        class="bg-card rounded-3xl p-4 shadow-sm border border-border hover:shadow-md transition-all relative overflow-hidden group">
+                        <div class="absolute top-4 right-4 bg-green-100 text-green-700 p-1.5 rounded-full z-10">
+                            <iconify-icon icon="lucide:leaf" class="text-sm"></iconify-icon>
+                        </div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4 relative bg-secondary">
+                            <img src="https://uxmagic.blob.core.windows.net/public/agent-images/hero_tiffin-1777552218022-igmd3s9y0t8.png"
+                                alt="Standard Lunch"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="px-2">
+                            <h3 class="font-bold text-lg mb-1">Standard Thali</h3>
+                            <p class="text-sm text-muted-foreground line-clamp-2 mb-4">Includes 4 Roti, Seasonal Sabzi,
+                                Dal, Plain Rice, and Pickle.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="font-heading font-bold text-xl">₹90</div>
+                                <button
+                                    class="bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
+                                    Select
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meal Card 3 -->
+                    <div
+                        class="bg-card rounded-3xl p-4 shadow-sm border border-border hover:shadow-md transition-all relative overflow-hidden group">
+                        <div class="absolute top-4 right-4 bg-green-100 text-green-700 p-1.5 rounded-full z-10">
+                            <iconify-icon icon="lucide:leaf" class="text-sm"></iconify-icon>
+                        </div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4 relative bg-secondary">
+                            <!-- placeholder for image -->
+                            <div class="w-full h-full flex items-center justify-center text-muted-foreground">
+                                <iconify-icon icon="lucide:image" class="text-4xl"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <h3 class="font-bold text-lg mb-1">Mini Lunch Box</h3>
+                            <p class="text-sm text-muted-foreground line-clamp-2 mb-4">Perfect for light eaters. 2 Roti,
+                                1 Sabzi, and small portion of Rice.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="font-heading font-bold text-xl">₹60</div>
+                                <button
+                                    class="bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
+                                    Select
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Customization Panel (Sticky) -->
+            <div class="w-full lg:w-[400px] xl:w-[450px]">
+                <div
+                    class="sticky top-28 bg-card rounded-[2rem] shadow-xl border border-border overflow-hidden flex flex-col max-h-[calc(100vh-8rem)]">
+
+                    <!-- Panel Header -->
+                    <div class="p-6 border-b border-border bg-background">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="font-heading font-bold text-xl">Customize Meal</h2>
+                            <button
+                                class="w-8 h-8 rounded-full bg-secondary text-muted-foreground flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:x"></iconify-icon>
+                            </button>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                                <img src="https://uxmagic.blob.core.windows.net/public/agent-images/lunch_combo-1777552229148-n6zavwu6jco.png"
+                                    class="w-full h-full object-cover" alt="Selected Meal">
+                            </div>
+                            <div>
+                                <div class="font-semibold text-foreground">Premium Lunch Combo</div>
+                                <div class="text-primary font-bold">₹120</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Add-ons Area -->
+                    <div class="p-6 overflow-y-auto flex-1 bg-secondary/20 no-scrollbar">
+
+                        <div class="mb-6">
+                            <h3 class="font-bold text-sm text-muted-foreground uppercase tracking-wider mb-4">Extra
+                                Breads</h3>
+                            <div class="space-y-3">
+                                <!-- Add-on Item -->
+                                <label
+                                    class="flex items-center justify-between p-3 rounded-2xl bg-background border border-border cursor-pointer hover:border-primary transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-5 h-5 rounded border border-primary bg-primary text-primary-foreground flex items-center justify-center">
+                                            <iconify-icon icon="lucide:check" class="text-xs"></iconify-icon>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-sm">Extra Roti</div>
+                                            <div class="text-xs text-muted-foreground">+₹10 each</div>
+                                        </div>
+                                    </div>
+                                    <!-- Quantity -->
+                                    <div class="flex items-center gap-3 bg-secondary rounded-full px-2 py-1">
+                                        <button
+                                            class="w-6 h-6 rounded-full bg-background flex items-center justify-center text-foreground hover:text-primary shadow-sm">
+                                            <iconify-icon icon="lucide:minus" class="text-xs"></iconify-icon>
+                                        </button>
+                                        <span class="text-sm font-bold w-4 text-center">2</span>
+                                        <button
+                                            class="w-6 h-6 rounded-full bg-background flex items-center justify-center text-foreground hover:text-primary shadow-sm">
+                                            <iconify-icon icon="lucide:plus" class="text-xs"></iconify-icon>
+                                        </button>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="font-bold text-sm text-muted-foreground uppercase tracking-wider mb-4">Beverages
+                            </h3>
+                            <div class="space-y-3">
+                                <!-- Add-on Item -->
+                                <label
+                                    class="flex items-center justify-between p-3 rounded-2xl bg-background border border-border cursor-pointer hover:border-primary transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-5 h-5 rounded border border-border flex items-center justify-center">
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-sm">Water Bottle (500ml)</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm font-semibold text-muted-foreground">+₹20</div>
+                                </label>
+
+                                <!-- Add-on Item -->
+                                <label
+                                    class="flex items-center justify-between p-3 rounded-2xl bg-background border border-border cursor-pointer hover:border-primary transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-5 h-5 rounded border border-primary bg-primary text-primary-foreground flex items-center justify-center">
+                                            <iconify-icon icon="lucide:check" class="text-xs"></iconify-icon>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-sm">Buttermilk (Chaas)</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm font-semibold text-foreground">+₹30</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="font-bold text-sm text-muted-foreground uppercase tracking-wider mb-4">Extras &
+                                Sides</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button
+                                    class="px-4 py-2 rounded-full border border-primary bg-primary/10 text-primary font-medium text-sm flex items-center gap-1">
+                                    <iconify-icon icon="lucide:check" class="text-xs"></iconify-icon>
+                                    Curd (Dahi) <span class="opacity-70 text-xs">+₹25</span>
+                                </button>
+                                <button
+                                    class="px-4 py-2 rounded-full border border-border bg-background text-foreground hover:border-primary font-medium text-sm transition-colors">
+                                    Salad Bowl <span class="text-muted-foreground text-xs">+₹30</span>
+                                </button>
+                                <button
+                                    class="px-4 py-2 rounded-full border border-border bg-background text-foreground hover:border-primary font-medium text-sm transition-colors">
+                                    Sweet (Gulab Jamun) <span class="text-muted-foreground text-xs">+₹40</span>
+                                </button>
+                                <button
+                                    class="px-4 py-2 rounded-full border border-border bg-background text-foreground hover:border-primary font-medium text-sm transition-colors">
+                                    Papad <span class="text-muted-foreground text-xs">+₹10</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-sm text-muted-foreground uppercase tracking-wider mb-2">Special
+                                Instructions</h3>
+                            <textarea
+                                class="w-full bg-background border border-border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                                rows="2" placeholder="E.g. Less spicy, no onion..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <!-- Panel Footer / Total -->
+                    <div class="p-6 border-t border-border bg-background">
+                        <div class="space-y-2 mb-4 text-sm">
+                            <div class="flex justify-between text-muted-foreground">
+                                <span>Premium Lunch Combo</span>
+                                <span>₹120</span>
+                            </div>
+                            <div class="flex justify-between text-muted-foreground">
+                                <span>Extra Roti (x2)</span>
+                                <span>₹20</span>
+                            </div>
+                            <div class="flex justify-between text-muted-foreground">
+                                <span>Buttermilk</span>
+                                <span>₹30</span>
+                            </div>
+                            <div class="flex justify-between text-muted-foreground">
+                                <span>Curd</span>
+                                <span>₹25</span>
+                            </div>
+                            <div
+                                class="border-t border-dashed border-border pt-2 mt-2 flex justify-between font-bold text-lg text-foreground">
+                                <span>Total Amount</span>
+                                <span class="text-primary">₹195</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3">
+                            <button
+                                class="w-full bg-[#25D366] text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#25D366]/90 transition-colors shadow-lg shadow-[#25D366]/20">
+                                <!-- WhatsApp SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-6 h-6 fill-current">
+                                    <path
+                                        d="M16.04 2.003C8.302 2.003 2 8.305 2 16.043c0 2.475.647 4.892 1.878 7.02L2.08 29.997l7.106-1.864a14.005 14.005 0 0 0 6.854 1.746h.006c7.738 0 14.04-6.302 14.04-14.04S23.784 2.003 16.04 2.003Zm0 25.506h-.005a11.65 11.65 0 0 1-5.94-1.626l-.426-.253-4.216 1.106 1.126-4.108-.278-.421a11.637 11.637 0 0 1-1.93-6.164c0-6.434 5.234-11.669 11.675-11.669 3.117 0 6.048 1.215 8.25 3.419a11.596 11.596 0 0 1 3.417 8.25c-.001 6.434-5.235 11.466-11.673 11.466Zm6.4-8.734c-.35-.175-2.07-1.022-2.39-1.137-.32-.117-.554-.175-.787.175-.233.35-.904 1.137-1.108 1.37-.204.233-.408.262-.758.087-.35-.175-1.477-.544-2.814-1.734-1.04-.927-1.742-2.071-1.946-2.421-.204-.35-.022-.539.153-.714.157-.156.35-.408.525-.612.175-.204.233-.35.35-.583.117-.233.058-.437-.029-.612-.087-.175-.787-1.895-1.079-2.596-.284-.682-.573-.59-.787-.601l-.671-.012c-.233 0-.612.087-.933.437-.32.35-1.225 1.196-1.225 2.916s1.254 3.383 1.429 3.616c.175.233 2.468 3.769 5.978 5.287.836.361 1.488.576 1.996.737.839.267 1.602.229 2.205.139.672-.1 2.07-.846 2.362-1.662.292-.816.292-1.516.204-1.662-.087-.146-.32-.233-.67-.408Z" />
+                                </svg>
+                                Order via WhatsApp
+                            </button>
+                            <button
+                                class="w-full bg-secondary text-foreground py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-secondary/80 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-card border-t border-border pt-16 pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                    <div class="col-span-1 md:col-span-1">
+                        <a href="home.html" class="flex items-center gap-2 mb-6">
+                            <div
+                                class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
+                                <iconify-icon icon="lucide:utensils" class="text-sm"></iconify-icon>
+                            </div>
+                            <span class="font-heading font-bold text-xl tracking-tight text-primary">Mess<span
+                                    class="text-foreground">Service</span></span>
+                        </a>
+                        <p class="text-muted-foreground text-sm mb-6">Premium, home-style meals delivered fresh to your
+                            doorstep in Purnea Madhubani.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:instagram" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:facebook" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:twitter" class="text-lg"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold mb-6 text-foreground">Quick Links</h4>
+                        <ul class="space-y-3 text-sm text-muted-foreground">
+                            <li><a href="home.html" class="hover:text-primary transition-colors">Home</a></li>
+                            <li><a href="about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                            <li><a href="menu.html" class="hover:text-primary transition-colors">Menu & Add-ons</a></li>
+                            <li><a href="menu.html" class="hover:text-primary transition-colors">Subscription Plans</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold mb-6 text-foreground">Legal</h4>
+                        <ul class="space-y-3 text-sm text-muted-foreground">
+                            <li><a href="privacy-policy.html" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                            <li><a href="terms-conditions.html" class="hover:text-primary transition-colors">Terms & Conditions</a></li>
+                            <li><a href="return-refund.html" class="hover:text-primary transition-colors">Return & Refund</a></li>
+                            <li><a href="faq.html" class="hover:text-primary transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold mb-6 text-foreground">Contact</h4>
+                        <ul class="space-y-4 text-sm text-muted-foreground">
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:map-pin" class="text-primary mt-0.5 text-lg"></iconify-icon>
+                                <span>Purnea Madhubani, India</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:phone" class="text-primary mt-0.5 text-lg"></iconify-icon>
+                                <span>+91 7070509188</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:clock" class="text-primary mt-0.5 text-lg"></iconify-icon>
+                                <span>24 Hours Service</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-border text-center text-sm text-muted-foreground">
+                    &copy; 2023 Mess Service. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - TiffinService</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+        @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --primary: #FF5200;
+        --destructive: #ef4444;
+        --ring: #FF5200;
+        --foreground: #111827;
+        --secondary-foreground: #111827;
+        --font-sans: Inter, sans-serif;
+        --radius: 1rem;
+        --muted: #f8f9fa;
+        --muted-foreground: #6b7280;
+        --input: #e5e7eb;
+        --background: #ffffff;
+        --card: #ffffff;
+        --primary-foreground: #ffffff;
+        --secondary: #f8f9fa;
+        --card-foreground: #111827;
+        --accent: #f3f4f6;
+        --border: #e5e7eb;
+        --tertiary: #22c55e;
+        --font-heading: Montserrat, sans-serif; }
+    </style>
+</head>
+
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+        <!-- Sticky Header -->
+        <header class="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <a href="home.html" class="flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
+                        <iconify-icon icon="lucide:utensils" class="text-xl"></iconify-icon>
+                    </div>
+                    <span class="font-heading font-bold text-2xl tracking-tight text-primary">Mess<span
+                            class="text-foreground">Service</span></span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 font-medium">
+                    <a href="home.html" class="text-muted-foreground hover:text-primary transition-colors">Home</a>
+                    <a href="about.html" class="text-muted-foreground hover:text-primary transition-colors">About</a>
+                    <a href="service.html" class="text-muted-foreground hover:text-primary transition-colors">Services</a>
+                    <a href="menu.html" class="text-muted-foreground hover:text-primary transition-colors">Menu & Plans</a>
+                    <a href="contact_us.html" class="text-primary font-bold hover:text-primary transition-colors">Contact</a>
+                </nav>
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+917070509188"
+                        class="flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                        <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                        +91 7070509188
+                    </a>
+                    <a href="menu.html"
+                        class="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-semibold shadow-md hover:shadow-lg hover:bg-primary/90 transition-all">
+                        Order Now
+                    </a>
+                </div>
+                <button class="md:hidden text-foreground p-2">
+                    <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col items-center justify-center py-20 px-4 bg-background">
+
+            <!-- Custom Illustration (Built with Iconify to match reference) -->
+            <div class="relative w-64 h-64 mb-8 flex items-center justify-center">
+                <!-- Headset -->
+                <div
+                    class="relative z-10 w-32 h-32 rounded-full border-4 border-muted-foreground flex items-center justify-center bg-transparent">
+                    <iconify-icon icon="lucide:headphones"
+                        class="text-7xl text-foreground absolute -top-4"></iconify-icon>
+                    <div class="absolute -right-2 bottom-4 w-4 h-4 bg-yellow-400 rounded-full"></div>
+                </div>
+
+                <!-- Green Chat Bubble (Left) -->
+                <div
+                    class="absolute top-8 left-0 bg-[#22c55e]/20 border border-[#22c55e]/30 px-4 py-2 rounded-2xl rounded-bl-sm -rotate-12 shadow-sm">
+                    <div class="w-10 h-1.5 bg-[#22c55e] rounded-full mb-1.5"></div>
+                    <div class="w-6 h-1.5 bg-[#22c55e] rounded-full"></div>
+                </div>
+
+                <!-- Yellow Chat Bubble (Right) -->
+                <div
+                    class="absolute top-4 right-0 bg-yellow-400/20 border border-yellow-400/30 px-4 py-2 rounded-2xl rounded-br-sm rotate-12 shadow-sm">
+                    <div class="w-10 h-1.5 bg-yellow-500 rounded-full mb-1.5"></div>
+                    <div class="w-8 h-1.5 bg-yellow-500 rounded-full"></div>
+                </div>
+
+                <!-- Phone (Bottom Left) -->
+                <div
+                    class="absolute bottom-4 left-6 bg-card border border-border p-2 rounded-xl -rotate-[25deg] shadow-md">
+                    <iconify-icon icon="lucide:smartphone" class="text-2xl text-foreground"></iconify-icon>
+                </div>
+            </div>
+
+            <!-- Headings -->
+            <h1 class="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6 text-center">
+                Talk to Us Directly 😉
+            </h1>
+
+            <div class="text-center space-y-3 text-muted-foreground text-lg mb-12">
+                <p>Feel free to contact us.</p>
+                <p>#No Bots, Direct Interaction with us</p>
+                <p>We're here to help whenever you need it.</p>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-2xl">
+
+                <!-- Primary Button (WhatsApp) -->
+                <a href="https://wa.me/917070509188" target="_blank"
+                    class="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                
+                    <!-- WhatsApp SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-5 h-5 fill-current">
+                        <path
+                            d="M16.04 2.003C8.302 2.003 2 8.305 2 16.043c0 2.475.647 4.892 1.878 7.02L2.08 29.997l7.106-1.864a14.005 14.005 0 0 0 6.854 1.746h.006c7.738 0 14.04-6.302 14.04-14.04S23.784 2.003 16.04 2.003Zm0 25.506h-.005a11.65 11.65 0 0 1-5.94-1.626l-.426-.253-4.216 1.106 1.126-4.108-.278-.421a11.637 11.637 0 0 1-1.93-6.164c0-6.434 5.234-11.669 11.675-11.669 3.117 0 6.048 1.215 8.25 3.419a11.596 11.596 0 0 1 3.417 8.25c-.001 6.434-5.235 11.466-11.673 11.466Zm6.4-8.734c-.35-.175-2.07-1.022-2.39-1.137-.32-.117-.554-.175-.787.175-.233.35-.904 1.137-1.108 1.37-.204.233-.408.262-.758.087-.35-.175-1.477-.544-2.814-1.734-1.04-.927-1.742-2.071-1.946-2.421-.204-.35-.022-.539.153-.714.157-.156.35-.408.525-.612.175-.204.233-.35.35-.583.117-.233.058-.437-.029-.612-.087-.175-.787-1.895-1.079-2.596-.284-.682-.573-.59-.787-.601l-.671-.012c-.233 0-.612.087-.933.437-.32.35-1.225 1.196-1.225 2.916s1.254 3.383 1.429 3.616c.175.233 2.468 3.769 5.978 5.287.836.361 1.488.576 1.996.737.839.267 1.602.229 2.205.139.672-.1 2.07-.846 2.362-1.662.292-.816.292-1.516.204-1.662-.087-.146-.32-.233-.67-.408Z" />
+                    </svg>
+                
+                    Message on Whatsapp
+                </a>
+
+                <!-- Secondary Button (Email) -->
+                <a href="mailto:support@messservice.com"
+                    class="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-card border border-border text-foreground font-semibold hover:bg-secondary transition-colors duration-300">
+                    <iconify-icon icon="lucide:mail" class="text-xl text-muted-foreground"></iconify-icon>
+                    Email Us
+                </a>
+
+                <!-- Secondary Button (Call) -->
+                <a href="tel:+917070509188"
+                    class="flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-card border border-border text-foreground font-semibold hover:bg-secondary transition-colors duration-300">
+                    <iconify-icon icon="lucide:phone" class="text-xl text-muted-foreground"></iconify-icon>
+                    Call Us
+                </a>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-card border-t border-border pt-16 pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                    <div class="col-span-1 md:col-span-1">
+                        <a href="home.html" class="flex items-center gap-2 mb-6">
+                            <div
+                                class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
+                                <iconify-icon icon="lucide:utensils" class="text-sm"></iconify-icon>
+                            </div>
+                            <span class="font-heading font-bold text-xl tracking-tight text-primary">Mess<span
+                                    class="text-foreground">Service</span></span>
+                        </a>
+                        <p class="text-muted-foreground text-sm mb-6">Premium, home-style meals delivered fresh to your
+                            doorstep in Purnea Madhubani.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:instagram" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:facebook" class="text-lg"></iconify-icon>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors">
+                                <iconify-icon icon="lucide:twitter" class="text-lg"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold mb-6 text-foreground">Quick Links</h4>
+                        <ul class="space-y-3 text-sm text-muted-foreground">
+                            <li><a href="home.html" class="hover:text-primary transition-colors">Home</a></li>
+                            <li><a href="about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                            <li><a href="menu.html" class="hover:text-primary transition-colors">Menu & Add-ons</a></li>
+                            <li><a href="menu.html" class="hover:text-primary transition-colors">Subscription Plans</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold mb-6 text-foreground">Legal</h4>
+                        <ul class="space-y-3 text-sm text-muted-foreground">
+                            <li><a href="privacy-policy.html" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                            <li><a href="terms-conditions.html" class="hover:text-primary transition-colors">Terms & Conditions</a></li>
+                            <li><a href="return-refund.html" class="hover:text-primary transition-colors">Return & Refund</a></li>
+                            <li><a href="faq.html" class="hover:text-primary transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold mb-6 text-foreground">Contact</h4>
+                        <ul class="space-y-4 text-sm text-muted-foreground">
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:map-pin" class="text-primary mt-0.5 text-lg"></iconify-icon>
+                                <span>Purnea Madhubani, India</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:phone" class="text-primary mt-0.5 text-lg"></iconify-icon>
+                                <span>+91 7070509188</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <iconify-icon icon="lucide:clock" class="text-primary mt-0.5 text-lg"></iconify-icon>
+                                <span>24 Hours Service</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-border text-center text-sm text-muted-foreground">
+                    &copy; 2026 Mess Service. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/917070509188" target="_blank"
+            class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 hover:-translate-y-2 transition-all duration-300 group cursor-pointer border-4 border-background">
+        
+            <!-- WhatsApp SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-9 h-9 fill-current drop-shadow-sm">
+                <path
+                    d="M16.04 2.003C8.302 2.003 2 8.305 2 16.043c0 2.475.647 4.892 1.878 7.02L2.08 29.997l7.106-1.864a14.005 14.005 0 0 0 6.854 1.746h.006c7.738 0 14.04-6.302 14.04-14.04S23.784 2.003 16.04 2.003Zm0 25.506h-.005a11.65 11.65 0 0 1-5.94-1.626l-.426-.253-4.216 1.106 1.126-4.108-.278-.421a11.637 11.637 0 0 1-1.93-6.164c0-6.434 5.234-11.669 11.675-11.669 3.117 0 6.048 1.215 8.25 3.419a11.596 11.596 0 0 1 3.417 8.25c-.001 6.434-5.235 11.466-11.673 11.466Zm6.4-8.734c-.35-.175-2.07-1.022-2.39-1.137-.32-.117-.554-.175-.787.175-.233.35-.904 1.137-1.108 1.37-.204.233-.408.262-.758.087-.35-.175-1.477-.544-2.814-1.734-1.04-.927-1.742-2.071-1.946-2.421-.204-.35-.022-.539.153-.714.157-.156.35-.408.525-.612.175-.204.233-.35.35-.583.117-.233.058-.437-.029-.612-.087-.175-.787-1.895-1.079-2.596-.284-.682-.573-.59-.787-.601l-.671-.012c-.233 0-.612.087-.933.437-.32.35-1.225 1.196-1.225 2.916s1.254 3.383 1.429 3.616c.175.233 2.468 3.769 5.978 5.287.836.361 1.488.576 1.996.737.839.267 1.602.229 2.205.139.672-.1 2.07-.846 2.362-1.662.292-.816.292-1.516.204-1.662-.087-.146-.32-.233-.67-.408Z" />
+            </svg>
+        
+            <span
+                class="absolute right-full mr-4 bg-card text-foreground text-sm font-bold px-4 py-2 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-border pointer-events-none">
+                Order on WhatsApp
+            </span>
+        </a>
+    </div>
+</body>
+
+</html>
